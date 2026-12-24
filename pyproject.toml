@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kirabridge-app-adapters"
+version = "0.5.0"
+description = "Versioned cross-platform app interface adapters for KiraBridge and App Atlas"
+readme = "README.md"
+license = "LicenseRef-Netzwerkpunkt-Personal-Use-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = ["websockets>=15,<19"]
+
+[project.optional-dependencies]
+macos-ax = ["pyobjc-framework-ApplicationServices>=13.1,<14; sys_platform == 'darwin'"]
+
+[project.scripts]
+kirabridge-app-adapters = "kirabridge_app_adapters.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.14,<1", "jsonschema>=4.25,<5"]
+
+[tool.hatch.build.targets.sdist]
+# Feasibility probe and live evidence stay in the repository.
+exclude = ["/experiments", "/tests/native/macos/evidence"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,49 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: Native Windows adapters
+        if: runner.os == 'Windows'
+        run: uv run python tests/native/windows/check.py
+        timeout-minutes: 5
+      # Compile and ad hoc sign only: no Photos access, the helper is not started.
+      - name: Build the macOS Photos helper
+        if: runner.os == 'macOS'
+        run: uv run python -m kirabridge_app_adapters.adapters.photos "$RUNNER_TEMP/photos" -
+        timeout-minutes: 10
+      # A Mac without a signing identity: the installer must say so and install nothing.
+      - name: Photos installer on a Mac without identity
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          dir="$RUNNER_TEMP/photos-install"
+          uv run python -m kirabridge_app_adapters.photos_install check --dir "$dir"
+          code=0
+          out=$(uv run python -m kirabridge_app_adapters.photos_install install --dir "$dir") || code=$?
+          echo "$out"
+          test "$code" = 2
+          echo "$out" | grep -q '"no_identity"'
+          test ! -e "$dir"
+        timeout-minutes: 5
+      - name: Build and install the wheel
+        shell: bash
+        run: |
+          uv build
+          uv run --isolated --no-project --with ./dist/*.whl kirabridge-app-adapters probe

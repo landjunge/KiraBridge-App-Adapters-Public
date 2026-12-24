@@ -1,0 +1,762 @@
+{
+ "sources": {
+  "operations": "operation catalog of KiraBridge",
+  "frameworks": "survey of installed Apple apps",
+  "cards": "KiraBridge App Atlas, dist/macos"
+ },
+ "operations": {
+  "accessibility.action": "accessibility.action",
+  "accessibility.inspect": "accessibility.inspect",
+  "accessibility.inspect_metadata": "accessibility.inspect",
+  "accessibility.press_metadata": "accessibility.action",
+  "accessibility.set": "accessibility.set",
+  "accessibility.status": "accessibility.status",
+  "admin.execute": "admin.execute",
+  "agent.execute": "agent.execute",
+  "agent.status": "agent.status",
+  "app.focus": "app.focus",
+  "appcard.run": "accessibility.action",
+  "apps.inspect": "apps.inspect",
+  "apps.launch": "apps.launch",
+  "apps.list": "apps.list",
+  "apps.quit": "apps.quit",
+  "capture.display": "capture.display",
+  "capture.window": "capture.window",
+  "clipboard.info": "clipboard.info",
+  "clipboard.read": "clipboard.read",
+  "clipboard.write": "clipboard.write",
+  "connection.check": "connection.check",
+  "etc.play_cue": "admin.execute",
+  "etc.record_group": "admin.execute",
+  "etc.select_channel": "admin.execute",
+  "etc.select_group": "admin.execute",
+  "file.delete": "file.delete",
+  "file.image": "file.image",
+  "file.list": "file.list",
+  "file.mkdir": "file.mkdir",
+  "file.move": "file.move",
+  "file.read": "file.read",
+  "file.write": "file.write",
+  "files.abort": "files.transfer",
+  "files.inventory": "files.inspect",
+  "files.pause": "files.transfer",
+  "files.prepare": "files.prepare",
+  "files.status": "files.inspect",
+  "files.transfer": "files.transfer",
+  "fourallpass.section.open": "fourallpass.section.open",
+  "fourallpass.show": "fourallpass.show",
+  "fourallpass.vault.lock": "fourallpass.vault.lock",
+  "handoff.answer": "handoff.answer",
+  "handoff.decide": "handoff.decide",
+  "handoff.inbox": "handoff.inbox",
+  "handoff.issue": "handoff.issue",
+  "handoff.reconcile": "handoff.reconcile",
+  "handoff.start": "handoff.start",
+  "handoff.status": "handoff.status",
+  "keyboard.action": "keyboard.execute",
+  "keyboard.chord": "keyboard.execute",
+  "keyboard.control": "keyboard.execute",
+  "keyboard.inspect": "keyboard.inspect",
+  "keyboard.key": "keyboard.execute",
+  "keyboard.profiles.delete": "keyboard.profiles.manage",
+  "keyboard.profiles.get": "keyboard.profiles.read",
+  "keyboard.profiles.list": "keyboard.profiles.read",
+  "keyboard.profiles.put": "keyboard.profiles.manage",
+  "keyboard.profiles.resolve": "keyboard.profiles.read",
+  "keyboard.sequence": "keyboard.execute",
+  "keyboard.shortcuts.discover": "keyboard.shortcuts.read",
+  "keyboard.system_inventory": "keyboard.inspect",
+  "keyboard.system_key": "keyboard.execute",
+  "keyboard.text": "keyboard.execute",
+  "logic.control": "accessibility.action",
+  "logic.project_generate": "file.write",
+  "logs.live": "logs.live",
+  "mouse.click": "mouse.click",
+  "mouse.move": "mouse.move",
+  "mouse.scroll": "mouse.scroll",
+  "notifications.post": "notifications.post",
+  "notifications.status": "notifications.status",
+  "observations.read": "observations.read",
+  "overview.refresh": "threaddesk.manage",
+  "platform.status": "bridge.health",
+  "policy.inspect": "policy.inspect",
+  "preferences.read": "preferences.read",
+  "preferences.reset": "preferences.reset",
+  "preferences.write": "preferences.write",
+  "process.inspect": "process.inspect",
+  "process.list": "process.list",
+  "process.output": "process.inspect",
+  "process.terminate": "process.terminate",
+  "queue.control": "task.cancel",
+  "session.catalog": "session.inspect",
+  "session.close": "session.input",
+  "session.focus": "session.input",
+  "session.input": "session.input",
+  "session.open": "session.open",
+  "session.read": "session.inspect",
+  "system.displays": "system.displays",
+  "system.info": "system.info",
+  "system.permission_request": "system.permission_request",
+  "system.permissions": "system.permissions",
+  "system.process": "system.process",
+  "system.processes": "system.processes",
+  "system.report": "system.report",
+  "system.signal": "system.signal",
+  "system.volumes": "system.volumes",
+  "terminal.execute": "terminal.execute",
+  "terminal.visible": "terminal.execute",
+  "threaddesk.dynamic": "threaddesk.manage",
+  "threaddesk.knowledge": "threaddesk.knowledge",
+  "threaddesk.manage": "threaddesk.manage",
+  "threaddesk.read": "threaddesk.read",
+  "tollgate.admission.set_frozen": "tollgate.admission.set_frozen",
+  "tollgate.admission.status": "tollgate.admission.status",
+  "tollgate.budget.set_policy": "tollgate.budget.set_policy",
+  "tollgate.budget.status": "tollgate.budget.status",
+  "tollgate.worker_budget.set_limit": "tollgate.worker_budget.set_limit",
+  "tollgate.worker_budget.status": "tollgate.worker_budget.status",
+  "windows.app.focus": "app.focus",
+  "windows.app.launch": "apps.launch",
+  "windows.app.list": "apps.list",
+  "windows.console.handoff": "windows.console.handoff",
+  "windows.console.status": "windows.console.status",
+  "windows.focus": "windows.focus",
+  "windows.inspect": "windows.inspect",
+  "windows.list": "windows.list",
+  "workflow.stop": "workflow.stop"
+ },
+ "capabilities": {
+  "apps.list": {
+   "title": "Running and installed applications",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "apps.list",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "kirabridge",
+     "ref": "windows.app.list",
+     "state": "existing",
+     "platform": "win32",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    }
+   ]
+  },
+  "apps.launch": {
+   "title": "Start an application",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "apps.launch",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "kirabridge",
+     "ref": "windows.app.launch",
+     "state": "existing",
+     "platform": "win32",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    }
+   ]
+  },
+  "app.focus": {
+   "title": "Bring an application forward",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "app.focus",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "kirabridge",
+     "ref": "windows.app.focus",
+     "state": "existing",
+     "platform": "win32",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    }
+   ]
+  },
+  "file.copy": {
+   "title": "Copy a file to a new path",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.cp#copy-file",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": true,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.ditto#copy-file",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": true,
+     "evidence": "published App Atlas card"
+    }
+   ]
+  },
+  "directory.copy": {
+   "title": "Copy a folder to a new path",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.cp#copy-directory",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": true,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.ditto#copy-directory",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": true,
+     "evidence": "published App Atlas card"
+    }
+   ]
+  },
+  "file.move": {
+   "title": "Move or rename a file",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "file.move",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.mv#rename-file",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.com.apple.finder#script.move",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    }
+   ]
+  },
+  "file.mkdir": {
+   "title": "Create a folder",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "file.mkdir",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.com.apple.finder#script.make.folder",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    }
+   ]
+  },
+  "file.delete": {
+   "title": "Delete a file",
+   "routes": [
+    {
+     "provider": "kirabridge",
+     "ref": "file.delete",
+     "state": "existing",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "KiraBridge live catalog; no per-operation receipt is recorded"
+    },
+    {
+     "provider": "adapter",
+     "ref": "from_atlas_route delete (System Events)",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "tests/native/macos/system_events_routes.py; deletes for good"
+    }
+   ]
+  },
+  "archive.extract": {
+   "title": "Extract an archive into a new folder",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.ditto#extract-zip",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "atlas-card",
+     "ref": "macos.unzip#extract-all",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    }
+   ]
+  },
+  "note.read": {
+   "title": "Read a note",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.com.apple.notes#get.note.plaintext",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  },
+  "note.write": {
+   "title": "Create, change, move, delete notes",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.com.apple.notes#script.make.note",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  },
+  "reminder.manage": {
+   "title": "Read and change reminders",
+   "routes": [
+    {
+     "provider": "atlas-card",
+     "ref": "macos.com.apple.reminders#*",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "published App Atlas card"
+    },
+    {
+     "provider": "framework",
+     "ref": "EventKit",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "not proven; events and reminders with stable ids"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  },
+  "event.manage": {
+   "title": "Read and change calendar events",
+   "routes": [
+    {
+     "provider": "adapter",
+     "ref": "from_atlas_route (Calendar)",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "live round trip in tests/native/macos (0.4.0)"
+    },
+    {
+     "provider": "framework",
+     "ref": "EventKit",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "not proven; series and alarms"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  },
+  "contact.manage": {
+   "title": "Read and change contacts and groups",
+   "routes": [
+    {
+     "provider": "adapter",
+     "ref": "from_atlas_route (Contacts)",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "live round trip in tests/native/macos (0.4.0)"
+    },
+    {
+     "provider": "framework",
+     "ref": "Contacts",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "not proven; stable ids and field semantics"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  },
+  "photo.library": {
+   "title": "Albums in the photo library",
+   "routes": [
+    {
+     "provider": "adapter",
+     "ref": "from_atlas_route (Photos albums)",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "live round trip in tests/native/macos (0.4.0)"
+    },
+    {
+     "provider": "adapter",
+     "ref": "macos.photos (PhotoKit helper)",
+     "state": "verified",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "PhotoKit calls proven in a feasibility probe; needs a host-built, signed helper and its own Photos consent"
+    },
+    {
+     "provider": "kirabridge-ui",
+     "ref": "accessibility.action + keyboard.*",
+     "state": "candidate",
+     "platform": "darwin",
+     "same_contract": false,
+     "evidence": "operated by an agent step by step; never proven for this data"
+    }
+   ]
+  }
+ },
+ "frameworks": {
+  "AVFAudio": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "AVFoundation": {
+   "status": "candidate",
+   "capability": null,
+   "note": "file content; today covered by command line cards where they exist"
+  },
+  "AVKit": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "AppIntents": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "offers an app's own intents to the system; no verified way to call another app's intents directly"
+  },
+  "AppKit": {
+   "status": "in_use",
+   "capability": "apps.launch",
+   "note": "native app and Python helpers: app control, pasteboard"
+  },
+  "AppleScriptKit": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "same Apple event path the adapters already use (about 8 ms per call once running)"
+  },
+  "AppleScriptObjC": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "same Apple event path the adapters already use (about 8 ms per call once running)"
+  },
+  "ApplicationServices": {
+   "status": "in_use",
+   "capability": "accessibility.inspect",
+   "note": "AXUIElement behind accessibility and window operations"
+  },
+  "AudioToolbox": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "Automator": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "same Apple event path the adapters already use (about 8 ms per call once running)"
+  },
+  "CloudKit": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "own cloud containers only"
+  },
+  "ColorSync": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "Contacts": {
+   "status": "candidate",
+   "capability": "contact.manage",
+   "note": "needs a signed app with a usage description"
+  },
+  "CoreAudio": {
+   "status": "in_use",
+   "capability": null,
+   "note": "audio and MIDI work outside these 119 operations"
+  },
+  "CoreBluetooth": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "CoreGraphics": {
+   "status": "in_use",
+   "capability": null,
+   "note": "input events and displays"
+  },
+  "CoreImage": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app"
+  },
+  "CoreMIDI": {
+   "status": "in_use",
+   "capability": null,
+   "note": "audio and MIDI work outside these 119 operations"
+  },
+  "CoreML": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "CoreMedia": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "CoreServices": {
+   "status": "in_use",
+   "capability": null,
+   "note": "application lookup"
+  },
+  "CoreWLAN": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "DiskArbitration": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "EventKit": {
+   "status": "candidate",
+   "capability": "event.manage",
+   "note": "needs a signed app with a usage description"
+  },
+  "FileProvider": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "extension points, not remote control of the app"
+  },
+  "FinderSync": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "extension points, not remote control of the app"
+  },
+  "Foundation": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app; file operations use POSIX directory handles, keep them"
+  },
+  "IOKit": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app: displays, keys, system data"
+  },
+  "ImageCaptureCore": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "ImageIO": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app"
+  },
+  "MailKit": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "extension points, not remote control of the app"
+  },
+  "MapKit": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "MusicKit": {
+   "status": "candidate",
+   "capability": null,
+   "note": "no music capability among the operations yet"
+  },
+  "NaturalLanguage": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "Network": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "OSAKit": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "same Apple event path the adapters already use (about 8 ms per call once running)"
+  },
+  "OSLog": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "PDFKit": {
+   "status": "candidate",
+   "capability": null,
+   "note": "file content; today covered by command line cards where they exist"
+  },
+  "Photos": {
+   "status": "candidate",
+   "capability": "photo.library",
+   "note": "adapter macos.photos exists; not built or consented in KiraBridge"
+  },
+  "QuickLook": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "QuickLookThumbnailing": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "SafariServices": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "extension points, not remote control of the app"
+  },
+  "ScreenCaptureKit": {
+   "status": "in_use",
+   "capability": "capture.window",
+   "note": "behind capture.*"
+  },
+  "ScriptingBridge": {
+   "status": "not_needed",
+   "capability": null,
+   "note": "same Apple event path the adapters already use (about 8 ms per call once running)"
+  },
+  "ServiceManagement": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "SoundAnalysis": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "Speech": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "SystemConfiguration": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app: displays, keys, system data"
+  },
+  "UniformTypeIdentifiers": {
+   "status": "in_use",
+   "capability": null,
+   "note": "native app"
+  },
+  "UserNotifications": {
+   "status": "in_use",
+   "capability": "notifications.post",
+   "note": "behind notifications.*"
+  },
+  "VideoToolbox": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "Vision": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "VisionKit": {
+   "status": "new_capability",
+   "capability": null,
+   "note": "no existing operation to replace; only on a concrete need"
+  },
+  "WebKit": {
+   "status": "in_use",
+   "capability": null,
+   "note": "KiraBridge's own views only; does not control Safari"
+  },
+  "iTunesLibrary": {
+   "status": "candidate",
+   "capability": null,
+   "note": "no music capability among the operations yet"
+  }
+ }
+}
