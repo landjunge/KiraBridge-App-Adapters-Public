@@ -16,6 +16,10 @@ App Adapters ist die gemeinsame Schnittstellenbibliothek für [App Atlas](https:
 - Nicht jede recherchierte Schnittstelle ist implementiert oder praktisch abgenommen. Die technische Referenz unterscheidet Fähigkeiten, Voraussetzungen und Prüfstand.
 - Die Bibliothek erteilt keine zusätzlichen Zugriffsrechte. Die ausführende Anwendung und das Betriebssystem bestimmen die tatsächlichen Freigaben.
 
+## Einbindung in KiraBridge
+
+KiraBridge liefert die Bibliothek nicht als festen Bestandteil seines Installers mit. Sie wird im passenden Python-Umfeld oder als Modul im KiraBridge-App-Karten-Verzeichnis eingerichtet. Atlas und KiraBridge verwenden dieselbe Ausführung für unterstützte Apple-Events-Routen. Der Fingerabdruck des tatsächlich verwendeten Adaptercodes gehört zum Kartenprüfbeleg. Bei abweichendem Stand muss die betroffene Aktion erneut geprüft werden. [Konkrete KiraBridge-Integration](https://github.com/landjunge/KiraBridge/blob/main/docs/APP-CARDS.md)
+
 ## Installation und erste Schritte
 
 Python ab 3.11. Dies ist eine technische Bibliothek, keine eigenständige Desktop-App. Der Quellcode ist als ZIP oder über Git verfügbar; Atlas verwendet die öffentliche Bibliothek mit einer festgelegten Version.
